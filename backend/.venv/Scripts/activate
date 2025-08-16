@@ -35,7 +35,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="C:\Users\eloyt\Documents\ESPE 8vo semestre\Arquitectura de software\optimizador_portafolio\backend\.venv"
+VIRTUAL_ENV="C:\Users\eloyt\Documents\ESPE 7mo semestre\examen-final\backend\.venv"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"

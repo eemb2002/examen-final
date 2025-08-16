@@ -11,7 +11,7 @@ Este repositorio contiene:
 ## Estructura
 
 ```
-optimizador_portafolio/
+examen-final/
   backend/
     main.py
     models.py
@@ -29,44 +29,50 @@ optimizador_portafolio/
 
 ## Cómo ejecutar
 
-### Opción A: Rápida (solo backend) 
-1. **Backend**
-   ```bash
-   cd backend
-   python -m venv .venv
-   source .venv/bin/activate  # Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-   uvicorn main:app --reload
-   ```
-   - Docs: http://localhost:8000/docs
+## Ejecución con Docker
 
-2. **Frontend (abrir archivo)**  
-   Abre `frontend/index.html` en tu navegador y usa `http://localhost:8000` como backend.
+### Backend
 
-### Opción B: Docker
-
-**Backend**:
+Estando en la carpeta backend:
 ```bash
 cd backend
+```
+
+Construir la imagen:
+```bash
 docker build -t optimizador-backend .
-docker run -p 8000:8000 optimizador-backend
 ```
 
-**Frontend**:
+Ejecutar el contenedor:
 ```bash
-cd frontend
+docker run -d -p 8000:8000 optimizador-backend
+```
+
+Abre en navegador:  
+[http://localhost:8000/docs](http://localhost:8000/docs)
+
+---
+
+### Frontend
+
+Cuando acabes con el backend, ve a la carpeta frontend:
+```bash
+cd ../frontend
+```
+
+Construir imagen:
+```bash
 docker build -t optimizador-frontend .
-docker run -p 8080:80 optimizador-frontend
 ```
-- Abre: http://localhost:8080
 
-## Pruebas
-
+Ejecutar contenedor:
 ```bash
-cd backend
-pip install pytest
-pytest -q
+docker run -d -p 8080:80 optimizador-frontend
 ```
+
+Abre en navegador:  
+[http://localhost:8080](http://localhost:8080)
+
 
 ## Ejemplos en Postman
 
